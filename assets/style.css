@@ -134,6 +134,7 @@ h1,h2,.display{font-family:var(--font-display);font-weight:500;line-height:1.08}
 .slot.filled{border:none;padding:0;display:block;text-align:left;color:var(--muted)}
 .slot.filled b{display:block;margin:12px 0 4px;font-size:15px;font-weight:500;color:var(--text)}
 .slot.filled span{font-size:13px;line-height:1.5}
+.slot.filled>img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
 
 
 /* featured */
