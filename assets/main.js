@@ -65,6 +65,31 @@
     });
   }
 
+  /* MATERIAL: запуск производственного видео по обложке */
+  var productionVideo = document.getElementById('production-video');
+  var productionPlay = document.querySelector('.production-play');
+  if (productionVideo && productionPlay) {
+    var productionPlayLabel = productionPlay.querySelector('.production-play-label');
+    productionPlay.addEventListener('click', function () {
+      productionPlay.hidden = true;
+      productionVideo.controls = true;
+      var playPromise = productionVideo.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(function () {
+          productionVideo.controls = false;
+          productionPlay.hidden = false;
+        });
+      }
+    });
+    productionVideo.addEventListener('ended', function () {
+      productionVideo.controls = false;
+      productionVideo.load();
+      productionPlayLabel.textContent = 'Смотреть ещё раз';
+      productionPlay.setAttribute('aria-label', 'Смотреть видео «Как создаётся стол» ещё раз');
+      productionPlay.hidden = false;
+    });
+  }
+
   /* предзаполнение изделия из ?product=ID и темы из ?topic= */
   var fp = document.getElementById('fProduct');
   var qs = new URLSearchParams(location.search);
