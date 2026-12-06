@@ -242,12 +242,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .v2 .hdr .nav a:hover{color:var(--accent-text)}
 .v2 .hdr:not(.solid) .nav a:hover{color:var(--accent)}
 
-/* сцена 1 — NATURE: fullscreen, изображение используется без изменений */
-.nature{position:relative;height:100vh;min-height:560px;overflow:hidden;background:var(--dark-bg)}
+/* сцена 1 — NATURE: фотография заполняет весь экран без боковых полей */
+.nature{position:relative;width:100%;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--dark-bg)}
 .nature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 /* VARIANT B2: оригинальный векторный логотип отдельным слоем поверх фото (не склеен с фотографией) */
 .v2b .nature::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(10,14,9,.5),rgba(10,14,9,0) 26%)}
+  background:
+    radial-gradient(circle at 50% 52%,rgba(10,14,9,.3) 0%,rgba(10,14,9,.13) 24%,rgba(10,14,9,0) 45%),
+    linear-gradient(180deg,rgba(10,14,9,.52),rgba(10,14,9,0) 26%,rgba(10,14,9,.08) 58%,rgba(10,14,9,.48) 100%)}
 .nature>img.nature-logo{inset:auto;left:50%;top:52%;transform:translate(-50%,-50%);
   width:clamp(160px,22vw,320px);height:auto;object-fit:contain;z-index:2;
   filter:drop-shadow(0 2px 24px rgba(0,0,0,.35))}
@@ -256,6 +258,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
   transform:rotate(-8deg);opacity:.94;pointer-events:none;
   filter:drop-shadow(0 2px 14px rgba(0,0,0,.45))}
 @media(max-width:767px){
+  .nature>img.nature-logo{top:52%;width:clamp(160px,42vw,240px)}
   .nature>img.nature-slogan{right:20px;bottom:32px;width:clamp(210px,60vw,280px);transform:rotate(-6deg)}
 }
 
