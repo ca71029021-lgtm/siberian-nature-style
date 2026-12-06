@@ -172,7 +172,7 @@
     if (mail) lines.push('E-mail: ' + mail);
     if (prod) lines.push('Изделие: ' + prod);
     if (msg) lines.push('Сообщение: ' + msg);
-    var url = 'https://wa.me/79236650092?text=' + encodeURIComponent(lines.join('\n'));
+    var url = 'https://wa.me/79231128612?text=' + encodeURIComponent(lines.join('\n'));
     if (status) {
       status.textContent = 'Открываем WhatsApp с готовым сообщением…';
       status.setAttribute('data-state', 'success');
