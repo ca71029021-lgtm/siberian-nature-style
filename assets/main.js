@@ -1,5 +1,36 @@
 /* PHASE 7 prototype — interactions */
 (function () {
+  /* Официальные адреса соцсетей. Пустая строка означает: иконка видима, но переход отключён. */
+  var SOCIAL_LINKS = {
+    vk: '',
+    telegram: 'https://t.me/siberiannaturestyle',
+    whatsapp: 'https://wa.me/79231128612',
+    livemaster: '',
+    gmail: 'mailto:siberiannaturestyle.sns@gmail.com'
+  };
+
+  document.querySelectorAll('.social-link[data-social]').forEach(function (link) {
+    var url = SOCIAL_LINKS[link.getAttribute('data-social')];
+    if (!url) return;
+    var wasDisabled = link.classList.contains('is-disabled');
+    link.setAttribute('href', url);
+    link.classList.remove('is-disabled');
+    link.removeAttribute('aria-disabled');
+    link.removeAttribute('tabindex');
+    if (wasDisabled) {
+      var platform = link.getAttribute('data-platform');
+      link.setAttribute('aria-label', platform);
+      link.setAttribute('title', platform);
+    }
+    if (/^https?:\/\//.test(url)) {
+      link.setAttribute('target', '_blank');
+      link.setAttribute('rel', 'noopener noreferrer');
+    } else {
+      link.removeAttribute('target');
+      link.removeAttribute('rel');
+    }
+  });
+
   var hdr = document.getElementById('hdr');
   function onScroll() {
     if (!hdr) return;
