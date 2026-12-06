@@ -1,0 +1,31 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.join(__dirname, '..');
+const privacy = fs.readFileSync(path.join(root, 'privacy.html'), 'utf8');
+const consent = fs.readFileSync(path.join(root, 'consent.html'), 'utf8');
+
+test('политика описывает Яндекс Формы и Gmail', () => {
+  assert.match(privacy, /Яндекс Форм/);
+  assert.match(privacy, /siberiannaturestyle\.sns@gmail\.com/);
+  assert.match(privacy, /город доставки/);
+  assert.doesNotMatch(privacy, /Форма не отправляет заявку на отдельный сервер сайта/);
+});
+
+test('согласие описывает реальную отправку и необязательный WhatsApp', () => {
+  assert.match(consent, /Яндекс Форм/);
+  assert.match(consent, /тип обращения/);
+  assert.match(consent, /WhatsApp является дополнительным/);
+  assert.doesNotMatch(consent, /Без вашего подтверждения отправки в мессенджере/);
+});
+
+test('документы сохраняют взаимные ссылки и дату редакции', () => {
+  assert.match(privacy, /href="consent\.html"/);
+  assert.match(consent, /href="privacy\.html"/);
+  assert.match(privacy, /редакция от 6 декабря 2026 года/);
+  assert.match(consent, /редакция от 6 декабря 2026 года/);
+});
