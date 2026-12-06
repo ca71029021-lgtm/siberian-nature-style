@@ -39,30 +39,17 @@
 <div class="sec-head"><div><div class="kicker">Заявка</div><h1>Обсудить изделие</h1></div></div>
 <p class="lead" style="margin-bottom:40px">Напишите, какой стол вам нужен: размер, место в доме, понравившееся изделие из каталога. Подберём слэб и пришлём фотографии до начала работы.</p>
 <div class="form-card">
-<form onsubmit="return protoSubmit(event)" novalidate>
-<p class="form-required">* — обязательные поля.</p>
-<div class="f-grid">
-<div class="f-field"><label for="fName">Имя *</label><input type="text" id="fName" name="name" autocomplete="name" required placeholder="Как к вам обращаться"></div>
-<div class="f-field"><label for="fPhone">Телефон *</label><input type="tel" id="fPhone" name="tel" autocomplete="tel" required placeholder="+7 ___ ___-__-__"></div>
-<div class="f-field"><label for="fEmail">E-mail</label><input type="email" id="fEmail" name="email" autocomplete="email" placeholder="you@example.com"></div>
-<div class="f-field"><label for="fProduct">Интересующее изделие</label><input type="text" id="fProduct" name="product" autocomplete="off" placeholder="Например: SNS033"></div>
-<div class="f-field full"><label for="fMessage">Сообщение</label><textarea id="fMessage" name="message" autocomplete="off" rows="5" placeholder="Вопрос, пожелания, размеры помещения…"></textarea></div>
+<p class="form-required">* — обязательные поля. Заявка сохраняется в Яндекс Формах и отправляется мастерской.</p>
+<div id="yandex-form" class="yandex-form">
+<p class="form-required">Загружаем форму заявки…</p>
 </div>
-<div class="consent-field"><input type="checkbox" id="fConsent" name="consent" autocomplete="off" required><label for="fConsent">Я принимаю <a href="privacy.html">политику конфиденциальности</a> и даю <a href="consent.html">согласие на обработку персональных данных</a>.</label></div>
-<div style="margin-top:24px;display:flex;gap:20px;align-items:center;flex-wrap:wrap">
-<button class="btn btn-primary" type="submit">Оставить заявку</button>
+<noscript><p class="form-required">Для отправки через форму включите JavaScript либо свяжитесь с нами через WhatsApp.</p></noscript>
+<div class="inquiry-alternative">
+<strong>Дополнительный способ связи:</strong> <a href="https://wa.me/79231128612" target="_blank" rel="noopener noreferrer">написать в WhatsApp</a>.<br>
+Изготовление — от 7 до 21 дня. Доставка по всей России.
 </div>
-<div id="formStatus" class="form-status" role="status" aria-live="polite" aria-atomic="true"></div>
-<div class="proto-note">При отправке откроется WhatsApp с готовым сообщением — останется нажать «Отправить». Изготовление — от 7 до 21 дня. Доставка по всей России.</div>
-</form>
 </div>
 </div></section>
-<script>
-const qs=new URLSearchParams(location.search);
-const q=qs.get('product');
-if(q)document.getElementById('fProduct').value=q;
-if(qs.get('topic')==='cooperation'){const ta=document.querySelector('form textarea');if(ta&&!ta.value)ta.value='Сотрудничество для профессионалов. Тип объекта, изделия, размеры: ';}
-</script>
 
 </main>
 
@@ -92,5 +79,7 @@ if(qs.get('topic')==='cooperation'){const ta=document.querySelector('form textar
 </div></div>
 <div class="bottom"><div class="legal-links"><a href="privacy.html">Политика конфиденциальности</a><a href="consent.html">Согласие на обработку данных</a></div><span>© 2026 Siberian Nature Style</span><span>Столы из алтайского кедра · Горно-Алтайск</span></div>
 </div></footer>
+<script src="assets/yandex-form-config.js"></script>
+<script src="assets/yandex-inquiry.js"></script>
 <script src="assets/main.js"></script>
 </body></html>
