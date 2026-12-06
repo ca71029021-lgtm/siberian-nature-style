@@ -13,6 +13,8 @@ test('политика описывает Яндекс Формы и Gmail', () 
   assert.match(privacy, /Яндекс Форм/);
   assert.match(privacy, /siberiannaturestyle\.sns@gmail\.com/);
   assert.match(privacy, /город доставки/);
+  assert.match(privacy, /Шрифты размещены локально/);
+  assert.doesNotMatch(privacy, /Google Fonts/);
   assert.doesNotMatch(privacy, /Форма не отправляет заявку на отдельный сервер сайта/);
 });
 
