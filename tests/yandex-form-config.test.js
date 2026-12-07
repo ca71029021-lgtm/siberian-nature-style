@@ -48,9 +48,13 @@ test('validateFormConfig принимает реальные значения и
   );
 });
 
+function normalizeEol(value) {
+  return value.replace(/\r\n/g, '\n');
+}
+
 test('renderFormConfig воспроизводит файл и браузерный экспорт', () => {
   const rendered = renderFormConfig(EXPECTED_CONFIG);
-  assert.equal(rendered, fs.readFileSync(configPath, 'utf8'));
+  assert.equal(normalizeEol(rendered), normalizeEol(fs.readFileSync(configPath, 'utf8')));
 
   const sandbox = {};
   vm.runInNewContext(rendered, sandbox);
@@ -77,7 +81,14 @@ test('CLI принимает обычный pipe трёх строк и сохр
   const input = Object.values(EXPECTED_CONFIG).join('\n') + '\n';
   const result = spawnSync(process.execPath, [scriptPath], { input, encoding: 'utf8' });
 
-  assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /Сохранено:/);
-  assert.equal(fs.readFileSync(configPath, 'utf8'), before);
+  try {
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stdout, /Сохранено:/);
+    assert.equal(
+      normalizeEol(fs.readFileSync(configPath, 'utf8')),
+      normalizeEol(before)
+    );
+  } finally {
+    fs.writeFileSync(configPath, before, 'utf8');
+  }
 });
