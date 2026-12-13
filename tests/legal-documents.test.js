@@ -25,9 +25,17 @@ test('согласие описывает реальную отправку и �
   assert.doesNotMatch(consent, /Без вашего подтверждения отправки в мессенджере/);
 });
 
+test('политика раскрывает фактически подключённую Метрику', () => {
+  assert.match(privacy, /Яндекс Метрика \(счётчик № 115038180\)/);
+  assert.match(privacy, /Вебвизор отключён/);
+  assert.match(privacy, /может использовать cookie/);
+  assert.match(privacy, /не передаёт в события Метрики имя, телефон, e-mail или комментарий/);
+  assert.doesNotMatch(privacy, /не подключает системы веб-аналитики/);
+});
+
 test('документы сохраняют взаимные ссылки и дату редакции', () => {
   assert.match(privacy, /href="consent\.html"/);
   assert.match(consent, /href="privacy\.html"/);
-  assert.match(privacy, /редакция от 6 декабря 2026 года/);
+  assert.match(privacy, /редакция от 13 декабря 2026 года/);
   assert.match(consent, /редакция от 6 декабря 2026 года/);
 });
